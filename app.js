@@ -820,7 +820,7 @@ function gerarFixtures(n){
    ==================================================================== */
 /* ---------- ANÚNCIOS (Bloco B, versão WEB) ----------
    Google AdSense — H5 Games Ads (Ad Placement API: adBreak/adConfig). O script do
-   AdSense (ca-pub-9315684481298702) está no <head> do HTML.
+   AdSense é injetado por Ads.iniciar() só quando o recompensado está liberado.
    ⚠️ H5_APROVADO fica false até o Google aprovar a conta no programa H5 Games Ads:
    chamar adBreak sem aprovação pode dar problema de política na conta. Com false,
    o jogo segue a regra da versão web (§5): bônus concedido sem anúncio.
@@ -828,14 +828,22 @@ function gerarFixtures(n){
    que mostra anúncios de mentira; exige o script com data-adbreak-test="on"). */
 const Ads={
   H5_APROVADO:false,
+  CLIENTE:'ca-pub-9315684481298702',
   teste(){ try{ return /[?&]adtest=1\b/.test(location.search); }catch(e){ return false; } },
   ativo(){ return (this.H5_APROVADO||this.teste()) && typeof window!=='undefined' && typeof window.adBreak==='function'; },
   _iniciado:false,
   iniciar(){
     if(this._iniciado || typeof window==='undefined') return; this._iniciado=true;
     if(!(this.H5_APROVADO||this.teste())) return;
-    if(this.teste()){   // modo de teste do Google: o atributo precisa estar no script do AdSense
-      const s=document.querySelector('script[src*="adsbygoogle.js"]'); if(s) s.setAttribute('data-adbreak-test','on'); }
+    // O script do AdSense NÃO fica no <head> do jogo (o revisor do AdSense reprovou a tela
+    // do jogo como "tela sem conteúdo do editor", dez/2026): só é carregado aqui, quando o
+    // anúncio recompensado está liberado. As páginas de conteúdo do site têm o script fixo.
+    if(!document.querySelector('script[src*="adsbygoogle.js"]')){
+      const s=document.createElement('script'); s.async=true; s.crossOrigin='anonymous';
+      s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+this.CLIENTE;
+      if(this.teste()) s.setAttribute('data-adbreak-test','on');   // modo de teste do Google
+      document.head.appendChild(s);
+    }
     window.adsbygoogle=window.adsbygoogle||[];
     if(typeof window.adBreak!=='function') window.adBreak=window.adConfig=function(o){ window.adsbygoogle.push(o); };
     try{ window.adConfig({preloadAdBreaks:'on', sound:'on'}); }catch(e){}

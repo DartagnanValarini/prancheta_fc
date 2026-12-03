@@ -1,0 +1,75 @@
+/* Catimba FC! — páginas de conteúdo do site (início, guias, sobre, privacidade).
+   Design system FLK!: Bungee + Space Mono, #111112 + neon lemon #D2FF00. */
+:root{--black:#111112; --lemon:#D2FF00; --white:#f4f6ee; --gray:#b4b7ad; --gray2:#7d8076;
+  --panel:#1a1a1c; --panel2:#202023; --line:#2c2c30}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--black); color:var(--gray); font-family:'Space Mono',monospace;
+  font-size:15px; line-height:1.75}
+a{color:var(--lemon)}
+b,strong{color:var(--white)}
+img{max-width:100%}
+
+.top{position:sticky; top:0; z-index:5; background:rgba(17,17,18,.94); backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line)}
+.top-in{max-width:980px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; gap:16px; flex-wrap:wrap}
+.logo{font-family:'Bungee',sans-serif; font-size:22px; color:var(--white); text-decoration:none; letter-spacing:.5px}
+.logo b{color:var(--lemon)}
+.nav{display:flex; gap:14px; flex-wrap:wrap; margin-left:auto; font-size:13px}
+.nav a{color:var(--gray); text-decoration:none}
+.nav a:hover,.nav a[aria-current]{color:var(--lemon)}
+.btn-jogar{font-family:'Bungee',sans-serif; background:var(--lemon); color:var(--black)!important; text-decoration:none;
+  padding:9px 16px; border-radius:10px; font-size:13px; white-space:nowrap}
+.btn-jogar.grande{font-size:18px; padding:16px 28px; border-radius:14px; display:inline-block}
+
+main{max-width:980px; margin:0 auto; padding:24px 16px 56px}
+.artigo{max-width:720px; margin:0 auto}
+h1,h2,h3{font-family:'Bungee',sans-serif; color:var(--white); line-height:1.25; font-weight:400}
+h1{font-size:30px; margin:24px 0 8px}
+h2{font-size:20px; margin:40px 0 10px; color:var(--lemon)}
+h3{font-size:15px; margin:26px 0 6px}
+.sub{color:var(--gray2); font-size:13px; margin-bottom:22px}
+p{margin:0 0 14px}
+ul,ol{padding-left:22px; margin:0 0 16px}
+li{margin-bottom:8px}
+
+.hero{text-align:center; padding:40px 0 24px}
+.hero h1{font-size:40px; margin:0 0 12px}
+.hero h1 b{color:var(--lemon)}
+.hero p{max-width:620px; margin:0 auto 22px; font-size:16px}
+.hero .nota{font-size:12px; color:var(--gray2); margin-top:12px}
+
+.grade{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:18px 0}
+.card{background:var(--panel); border:2px solid var(--line); border-radius:14px; padding:18px}
+.card h3{margin:0 0 8px}
+.card p{font-size:13px; margin:0}
+a.card{text-decoration:none; color:var(--gray); display:block}
+a.card:hover{border-color:var(--lemon)}
+a.card .mais{color:var(--lemon); font-size:12px; display:block; margin-top:10px}
+
+.tabela{width:100%; border-collapse:collapse; margin:10px 0 18px; font-size:13px}
+.tabela th,.tabela td{border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top}
+.tabela th{color:var(--white); font-family:'Bungee',sans-serif; font-weight:400; font-size:12px}
+.tabela-wrap{overflow-x:auto}
+
+.dica{background:var(--panel2); border-left:4px solid var(--lemon); padding:12px 16px; border-radius:6px; margin:16px 0; font-size:14px}
+.faq details{background:var(--panel); border:2px solid var(--line); border-radius:12px; padding:0 16px; margin-bottom:10px}
+.faq details[open]{border-color:var(--lemon)}
+.faq summary{cursor:pointer; padding:14px 0; color:var(--white); font-weight:700}
+.faq details p{font-size:14px}
+
+.proximo{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:40px; padding-top:20px; border-top:1px solid var(--line); font-size:13px}
+.cta-fim{text-align:center; margin:44px 0 8px}
+
+.rodape{border-top:1px solid var(--line); margin-top:20px}
+.rodape-in{max-width:980px; margin:0 auto; padding:22px 16px 34px; font-size:12px; color:var(--gray2);
+  display:flex; flex-wrap:wrap; gap:10px 18px; justify-content:space-between}
+.rodape a{color:var(--gray)}
+.rodape .links{display:flex; gap:14px; flex-wrap:wrap}
+
+@media (max-width:600px){
+  body{font-size:14px}
+  h1{font-size:24px} .hero h1{font-size:30px}
+  .nav{order:3; width:100%; margin-left:0; gap:12px}
+  .top-in .btn-jogar{margin-left:auto}
+}
